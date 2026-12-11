@@ -1,0 +1,11 @@
+question de l’énoncé : quel lien avec l’étape 4 ?
+
+Le mot de passe vise staging-nexusops.fictia.example, la machine 203.0.113.24. D’après la base de bannières (étape 4), cette machine expose sur Internet PostgreSQL 13 sur le port 5432 et Jenkins 2.346.3 sur le port 8080.
+
+Pourquoi c’est plus grave ensemble :
+
+Un port PostgreSQL ouvert seul reste protégé par un mot de passe (« authentification requise »).
+Un mot de passe fuité seul ne sert à rien si on ne sait pas où l’utiliser.
+Ensemble, l’attaquant a la cible, le service et l’identifiant : c’est un chemin d’attaque complet vers les données de recette de NexusOps, sans aucune technique avancée.
+
+Ajoutez à cela que supprimer un fichier dans un commit ne l’efface pas : il reste lisible pour toujours dans l’historique d’un dépôt public. La publication de H. Martin et l’offre d’emploi désignent ce dépôt, il est donc facile à trouver.
